@@ -1,0 +1,30 @@
+{
+ "updated": "2026-11-26T22:02:20Z",
+ "date": "2026-11-27",
+ "gold": {
+  "G24": {
+   "sell": 6465.0,
+   "buy": 6405.0
+  },
+  "G21": {
+   "sell": 5655.0,
+   "buy": 5605.0
+  },
+  "G18": {
+   "sell": 4845.0,
+   "buy": 4805.0
+  }
+ },
+ "rates": {
+  "USD": 54.82,
+  "EUR": 60.1,
+  "SAR": 14.62,
+  "AED": 14.93
+ },
+ "usd_sagha": 56.35,
+ "source_note": "الخميس، 26 نوفمبر، 11:58 مساءً",
+ "sources": {
+  "gold": "https://www.gold-price-today.com/egypt/",
+  "fx": "https://www.exchangerate-api.com"
+ }
+}
