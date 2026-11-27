@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-26T22:02:20Z",
+ "updated": "2026-11-27T07:08:45Z",
  "date": "2026-11-27",
  "gold": {
   "G24": {
@@ -17,12 +17,12 @@
  },
  "rates": {
   "USD": 54.82,
-  "EUR": 60.1,
+  "EUR": 60.15,
   "SAR": 14.62,
   "AED": 14.93
  },
- "usd_sagha": 56.35,
- "source_note": "الخميس، 26 نوفمبر، 11:58 مساءً",
+ "usd_sagha": 55.01,
+ "source_note": "الجمعة، 27 نوفمبر، 9:01 صباحًا",
  "sources": {
   "gold": "https://www.gold-price-today.com/egypt/",
   "fx": "https://www.exchangerate-api.com"
