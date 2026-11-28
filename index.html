@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Meet the Team</title>
+<title>قابل الفريق</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:#a9e3fb;font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;user-select:none;-webkit-user-select:none}
-canvas#c{display:block;width:100%;height:100%}
-#ui{position:fixed;inset:0;pointer-events:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#a9e3fb;font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+canvas#c{display:block;width:100%;height:100%;touch-action:none}
+#ui{position:fixed;inset:0;pointer-events:none;z-index:3}
 .pill{background:#fff;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.08),0 6px 18px rgba(60,40,120,.12)}
-#me{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;direction:ltr}
+#me{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;direction:rtl}
 #me .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
 #me .av i{display:block;width:6px;height:8px;background:#222;border-radius:3px;margin:0 2px}
 #me b{display:block;font-size:14px;line-height:1.1;color:#2b2540}
-#me small{display:block;font-size:11px;color:#7a7490;line-height:1.1}
-#tr{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#me small{direction:ltr;text-align:right;display:block;font-size:11px;color:#7a7490;line-height:1.1}
+#tr{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 #mini{width:84px;height:84px;border-radius:14px;background:#cdeeb0;box-shadow:0 3px 0 rgba(0,0,0,.08),0 6px 18px rgba(60,40,120,.12)}
 #met{background:#ffd75e;color:#4a3a00;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
 #chg{pointer-events:auto;border:0;font:inherit;font-weight:700;font-size:13px;color:#2b2540;padding:5px 14px;cursor:pointer}
@@ -26,32 +26,35 @@ canvas#c{display:block;width:100%;height:100%}
 .bub{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:#fff;border-radius:14px;padding:8px 12px 9px;max-width:270px;min-width:150px;box-shadow:0 4px 0 rgba(0,0,0,.07),0 8px 22px rgba(60,40,120,.16);opacity:0;transition:opacity .2s;will-change:transform}
 .bub.on{opacity:1}
 .bub:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
-.bub .hd{display:flex;align-items:center;gap:6px;direction:ltr;margin-bottom:2px}
+.bub .hd{display:flex;align-items:center;gap:6px;direction:rtl;margin-bottom:2px}
 .bub .nm{font-weight:800;font-size:12px;color:#2b2540;white-space:nowrap}
-.bub .rl{font-size:10px;font-weight:700;padding:0 7px;border-radius:999px;background:#c9f5b0;color:#2d6b14;white-space:nowrap}
-.bub .tx{font-size:14px;font-weight:600;color:#2b2540;line-height:1.35;direction:ltr;text-align:left}
-.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);font-size:11px;font-weight:800;color:#2b2540;background:rgba(255,255,255,.75);padding:0 8px;border-radius:999px;white-space:nowrap;direction:ltr;opacity:0;transition:opacity .25s}
+.bub .rl{direction:ltr;font-size:10px;font-weight:700;padding:0 7px;border-radius:999px;background:#c9f5b0;color:#2d6b14;white-space:nowrap}
+.bub .tx{font-size:14px;font-weight:600;color:#2b2540;line-height:1.45;direction:rtl;text-align:right}
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);font-size:11px;font-weight:800;color:#2b2540;background:rgba(255,255,255,.75);padding:0 8px;border-radius:999px;white-space:nowrap;direction:rtl;opacity:0;transition:opacity .25s}
 .tag.on{opacity:1}
-#pick{position:fixed;inset:0;background:rgba(169,227,251,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:5;padding:16px}
+#pick{position:fixed;inset:0;background:rgba(169,227,251,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:5;padding:16px;touch-action:pan-y}
 #pick.hide{display:none}
-#pick .card{background:#fff;border-radius:24px;padding:22px 22px 18px;max-width:640px;width:100%;box-shadow:0 10px 40px rgba(60,40,120,.2);direction:ltr;max-height:92vh;overflow:auto}
+#pick .card{background:#fff;border-radius:24px;padding:22px 22px 18px;max-width:640px;width:100%;box-shadow:0 10px 40px rgba(60,40,120,.2);direction:rtl;max-height:92vh;overflow:auto;touch-action:pan-y}
 #pick h1{font-size:26px;color:#2b2540;line-height:1.2}
 #pick p{color:#7a7490;font-size:14px;margin:4px 0 14px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.who{border:2px solid #eee9ff;border-radius:16px;padding:10px;display:flex;align-items:center;gap:10px;cursor:pointer;background:#fbfaff;direction:ltr;text-align:left;font:inherit}
+.who{border:2px solid #eee9ff;border-radius:16px;padding:10px;display:flex;align-items:center;gap:10px;cursor:pointer;background:#fbfaff;direction:rtl;text-align:right;font:inherit}
 .who:hover{border-color:#b9a9ff;background:#f3f0ff;transform:translateY(-1px)}
 .who .av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center}
 .who .av span{display:flex}
 .who .av i{display:block;width:6px;height:9px;background:#222;border-radius:3px;margin:0 2px}
 .who b{display:block;font-size:14px;color:#2b2540;line-height:1.15}
-.who small{display:block;font-size:11px;color:#7a7490;line-height:1.2}
-#pick .keys{margin-top:14px;font-size:13px;color:#7a7490}
+.who small{direction:ltr;text-align:right;display:block;font-size:11px;color:#7a7490;line-height:1.2}
+#pick .keys{margin-top:14px;font-size:13px;color:#7a7490;direction:ltr;text-align:left}
 #pick kbd{background:#f1eefc;border-radius:6px;padding:0 6px;font-family:inherit;font-weight:700;color:#4b3fa0}
-#touch{position:fixed;bottom:18px;left:0;right:0;display:none;justify-content:space-between;padding:0 18px;pointer-events:none;z-index:3}
-#touch .grp{display:flex;gap:10px;pointer-events:auto}
-#touch button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:24px;font-weight:800;color:#4b3fa0;box-shadow:0 4px 0 rgba(0,0,0,.08);touch-action:none}
-#touch button.act{background:#ffd75e}
-@media (pointer:coarse){#touch{display:flex}#help{display:none}}
+#joy{position:fixed;inset:0;z-index:2;display:none;touch-action:none}
+#jbase{position:absolute;left:0;top:0;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;background:rgba(255,255,255,.3);border:3px solid rgba(255,255,255,.85);opacity:0;transition:opacity .15s;pointer-events:none}
+#jbase.on{opacity:1}
+#jknob{position:absolute;left:50%;top:50%;width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.1);transform:translate(-50%,-50%)}
+#jhint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:14px;font-weight:700;color:#4b3fa0;background:rgba(255,255,255,.85);padding:6px 16px;border-radius:999px;white-space:nowrap;direction:ltr;pointer-events:none;transition:opacity .4s}
+#horn{position:fixed;right:22px;bottom:26px;width:78px;height:78px;border-radius:50%;border:0;background:#ffd75e;font-size:30px;box-shadow:0 5px 0 rgba(0,0,0,.12);z-index:4;display:none;place-items:center;touch-action:none}
+#horn:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+@media (pointer:coarse){#joy{display:block}#horn{display:grid}#help{display:none}#mini{width:70px;height:70px}.bub{max-width:220px}}
 </style>
 </head>
 <body>
@@ -60,22 +63,20 @@ canvas#c{display:block;width:100%;height:100%}
   <div id="me" class="pill"><div class="av"><span style="display:flex"><i></i><i></i></span></div><div><b></b><small></small></div></div>
   <div id="tr">
     <canvas id="mini" width="168" height="168"></canvas>
-    <div id="met">Met 0/0</div>
-    <button id="chg" class="pill">Change character</button>
+    <div id="met">قابلت 0/0</div>
+    <button id="chg" class="pill">غيّر الشخصية</button>
   </div>
   <div id="help" class="pill">Drive with <b>WASD</b> / arrows · <b>Space</b> to honk · Get close to your teammates... or bump them</div>
   <div id="bubs"></div>
 </div>
-<div id="touch">
-  <div class="grp"><button data-k="left">◀</button><button data-k="right">▶</button></div>
-  <div class="grp"><button data-k="horn" class="act">📣</button><button data-k="down">▼</button><button data-k="up">▲</button></div>
-</div>
+<div id="joy"><div id="jbase"><div id="jknob"></div></div><div id="jhint">Touch &amp; drag anywhere to drive</div></div>
+<button id="horn" aria-label="Horn">📣</button>
 <div id="pick">
   <div class="card">
-    <h1>Meet the Team</h1>
-    <p>Pick who you are on the team, hop in the car and go say hi. Everyone has something to tell you.</p>
+    <h1>قابل الفريق</h1>
+    <p>اختر مين أنت في الفريق، اركب السيارة وروح سلّم عليهم. كل واحد عنده كلمة يبي يقولها لك.</p>
     <div id="grid"></div>
-    <div class="keys"><kbd>W A S D</kbd> / arrows to drive · <kbd>Space</kbd> honk · <kbd>R</kbd> reset</div>
+    <div class="keys"><kbd>W A S D</kbd> / arrows to drive · <kbd>Space</kbd> honk · <kbd>R</kbd> reset · Mobile: drag anywhere to drive</div>
   </div>
 </div>
 
@@ -93,123 +94,123 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 //  {name} = اسم اللي سايق
 // =====================================================================
 const TEAM = [
- { id:'ceo', name:'Ahmed Younis', role:'CEO', color:0x7c6cf0, acc:'crown',
+ { id:'ceo', name:'أحمد يونس', role:'CEO', color:0x7c6cf0, acc:'crown',
    near:[
-    'Welcome, {name}! We\'re not a company, we\'re a family. A family with deadlines.',
-    'I have a vision for this car. I\'ll walk you through it in a quick meeting. Two hours, tops.',
-    'Your only KPI today: don\'t hit me.',
-    'What\'s the ROI on this drive? And don\'t say "vibes".',
-    'I\'m not pressuring anyone. The deadline was just yesterday, that\'s all.'],
+    'هلا والله يا {name}! حنا مو شركة، حنا عايلة. عايلة عندها ديدلاينز.',
+    'عندي رؤية لهالسيارة. بشرحها لك في ميتنج بسيط. ساعتين بالكثير.',
+    'الـ KPI حقك اليوم واحد بس: لا تصدمني.',
+    'وش الـ ROI حق هالمشوار؟ ولا تقول لي "فايبز".',
+    'أنا ما أضغط على أحد. بس الديدلاين كان أمس، لا أقل ولا أكثر.'],
    bump:[
-    'You hit the CEO? Bold. Your appraisal is now "experimental".',
-    'That wasn\'t an accident. That was a restructuring.',
-    'Fine, I\'ll call it disruption. Welcome to startup life.',
-    'I\'m okay. Your bonus, on the other hand... not sure.'] },
+    'صدمت الـ CEO؟ جريء. تقييمك السنوي صار "تجريبي".',
+    'هذا مو حادث. هذي إعادة هيكلة.',
+    'خلاص، بسميها Disruption. حياك الله في عالم الستارت أب.',
+    'أنا بخير. البونص حقك... ما أدري عنه.'] },
 
- { id:'gm', name:'Mohamed Salah', role:'General Manager, Al Khayal', short:'General Manager', color:0x3fb6a8, acc:'shades',
+ { id:'gm', name:'محمد صلاح', role:'General Manager, Al Khayal', short:'General Manager', color:0x3fb6a8, acc:'shades',
    near:[
-    'Did you see my email this morning, {name}? No? I\'ll resend it and CC everyone.',
-    'Al Khayal isn\'t a company name, guys. It\'s a lifestyle.',
-    'I want a report on this drive by tomorrow morning. Excel, not PDF.',
-    'Is this car registered under company assets or personal?',
-    'All good? Need anything? Great. Back to work.'],
+    'شفت إيميلي الصبح يا {name}؟ لا؟ بعيد أرسله وأسوي CC للكل.',
+    'الخيال مو اسم شركة يا جماعة. هذا أسلوب حياة.',
+    'أبي تقرير عن هالمشوار بكرة الصبح. Excel مو PDF.',
+    'هالسيارة مسجلة أصول شركة ولا شخصي؟',
+    'كل شي تمام؟ تبي شي؟ زين. يلا على الشغل.'],
    bump:[
-    'Okay. That\'s coming out of your salary in 12 installments.',
-    'An accident? No, that\'s an Incident Report. Send it to me today.',
-    'I\'m the GM, {name}. The G doesn\'t stand for Ground.',
-    'I\'ll let it slide... but it\'s going in the annual review.'] },
+    'تمام. هذي بتنخصم من راتبك على 12 قسط.',
+    'حادث؟ لا، هذا Incident Report. أرسله لي اليوم.',
+    'أنا الـ GM يا {name}. الـ G مو معناها Ground.',
+    'بمشّيها... بس بتنكتب في التقييم السنوي.'] },
 
- { id:'mkt', name:'Mohamed Al-Hamed', role:'Marketing Team Manager', short:'Marketing Manager', color:0xff8a5c, acc:'megaphone',
+ { id:'mkt', name:'محمد الحامد', role:'Marketing Team Manager', short:'Marketing Manager', color:0xff8a5c, acc:'megaphone',
    near:[
-    'Love the idea, {name}. Just needs to be a bit more... viral.',
-    'The brief is simple: new but familiar, luxury but cheap. Needed today.',
-    'This drive needs a strong caption and a hashtag nobody\'s used yet.',
-    'Quick brainstorm? Three hours, max.',
-    'The content calendar says you pass by here at 3. You\'re late.'],
+    'الفكرة حلوة يا {name}. بس تبي لها شوية... فايرال.',
+    'البريف بسيط: جديد بس مألوف، فخم بس رخيص. نبيه اليوم.',
+    'هالمشوار يبي له كابشن قوي وهاشتاق محد استخدمه.',
+    'برينستورم سريع؟ ثلاث ساعات بالكثير.',
+    'الكونتنت كالندر يقول إنك تمر من هنا الساعة 3. تأخرت.'],
    bump:[
-    'That\'s not an accident, that\'s HIGH engagement!',
-    'Did you film that? Send it now, we\'re making a Reel.',
-    'Awareness: achieved. Now we need conversion... go apologize.',
-    'Fine, {name}. Put it in the monthly report as a "new strategy".'] },
+    'هذا مو حادث، هذا Engagement عالي!',
+    'صورت اللي صار؟ أرسله الحين، بنسوي منه ريل.',
+    'الـ Awareness تحقق. باقي الـ Conversion... روح اعتذر.',
+    'خلاص يا {name}. حطها في التقرير الشهري على إنها "استراتيجية جديدة".'] },
 
- { id:'essam', name:'Mohamed Essam', role:'Senior Graphic Designer', short:'Sr. Graphic Designer', color:0x9b6bff, acc:'beret', accColor:0x2b2540,
+ { id:'essam', name:'محمد عصام', role:'Senior Graphic Designer', short:'Sr. Graphic Designer', color:0x9b6bff, acc:'beret', accColor:0x2b2540,
    near:[
-    'That car colour is bold, {name}. Who did your brand guidelines?',
-    'Can you make the logo bigger? Kidding, kidding. Relax.',
-    'I don\'t sleep. I just hit Ctrl+S every five seconds.',
-    'Final_v7_final_FINAL_2.psd ... almost there.',
-    'Nice car. Needs more white space around it though.'],
+    'لون السيارة جريء يا {name}. مين سوّى لك البراند جايدلاينز؟',
+    'تقدر تكبّر اللوقو؟ أمزح، أمزح. روّق.',
+    'أنا ما أنام. بس أضغط Ctrl+S كل خمس ثواني.',
+    'ملف Final_v7_final_FINAL_2.psd ... قربنا خلاص.',
+    'سيارة حلوة. بس تبي White Space أكثر حولها.'],
    bump:[
-    'You hit me while I was on the FINAL final version!',
-    'The kerning on that crash is completely off.',
-    'Ctrl+Z... Ctrl+Z... why doesn\'t this work in real life?',
-    'Fine. I\'ll call it a new texture.'] },
+    'صدمتني وأنا على الفاينل فاينل!',
+    'الـ Kerning حق هالصدمة خربان مرة.',
+    'Ctrl+Z... Ctrl+Z... ليش ما يشتغل في الواقع؟',
+    'خلاص. بسميها تكستشر جديد.'] },
 
- { id:'kiro', name:'Kirollos', role:'Senior Graphic Designer', short:'Sr. Graphic Designer', color:0xff6fae, acc:'beanie', accColor:0xffd75e,
+ { id:'kiro', name:'كيرلس', role:'Senior Graphic Designer', short:'Sr. Graphic Designer', color:0xff6fae, acc:'beanie', accColor:0xffd75e,
    near:[
-    'What font is on that car? Comic Sans? Shame on you, {name}.',
-    'Not convinced by the composition of your parking.',
-    'Client said "I\'ll know it when I see it". Pray for me.',
-    'Move it a bit... 2 more pixels... yes, perfect.',
-    'Is this the reference? Where\'s the reference for the reference?'],
+    'وش الفونت اللي على السيارة؟ Comic Sans؟ عيب عليك يا {name}.',
+    'مو مقتنع بالكومبوزيشن حق موقفك.',
+    'العميل قال "بعرفه لما أشوفه". ادع لي.',
+    'حركها شوي... 2 بكسل بعد... إيه، بالضبط كذا.',
+    'هذا الريفرنس؟ طيب وين الريفرنس حق الريفرنس؟'],
    bump:[
-    'That\'s not a Drop Shadow, {name}, that\'s YOU!',
-    'You hit me? Cool. Enjoy your 30 revisions.',
-    'Wait, do it again but with a nicer Motion Blur.',
-    'My opacity just dropped to 40%.'] },
+    'هذا مو Drop Shadow يا {name}، هذا أنت!',
+    'صدمتني؟ تمام. استانس بـ 30 تعديل.',
+    'لحظة، سوّها مرة ثانية بس بـ Motion Blur أحلى.',
+    'الـ Opacity حقتي نزلت لـ 40%.'] },
 
- { id:'shwaiky', name:'Ahmed Shawqy', role:'Performance Marketer', short:'Performance Marketer', color:0x4fa3ff, acc:'headband', accColor:0xff5a5a,
+ { id:'shwaiky', name:'أحمد شوقي', role:'Performance Marketer', short:'Performance Marketer', color:0x4fa3ff, acc:'headband', accColor:0xff5a5a,
    near:[
-    'Your smile has a great CTR today, {name}.',
-    'Cost per km on this drive is way too high. Should we pause the campaign?',
-    'Let me A/B test this: once you drive by slowly, once you hit me.',
-    'ROAS down, CPM up, mood... unknown.',
-    'Is this car tracked by the pixel? I want to retarget you.'],
+    'ابتسامتك اليوم الـ CTR حقها عالي يا {name}.',
+    'تكلفة الكيلو في هالمشوار غالية مرة. نوقف الكامبين؟',
+    'خلني أسوي A/B Test: مرة تمر على راحتك، ومرة تصدمني.',
+    'الـ ROAS نازل، الـ CPM طالع، والمود... الله أعلم.',
+    'هالسيارة عليها بكسل؟ أبي أسوي لك ريتارقت.'],
    bump:[
-    'One hit = one conversion. Attribution goes to the car.',
-    'Now THAT was a real bounce rate!',
-    'The pixel logged that. You\'ll see my ads everywhere now.',
-    'That wasn\'t an accident, that was paid placement.'] },
+    'صدمة وحدة = Conversion واحد. والـ Attribution للسيارة.',
+    'هذا هو الـ Bounce Rate الحقيقي!',
+    'البكسل سجّل اللي صار. بتشوف إعلاناتي في كل مكان الحين.',
+    'هذا مو حادث، هذا Paid Placement.'] },
 
- { id:'salamah', name:'Salamah Alhendawi', role:'Video Editor', short:'Video Editor', color:0x55c96b, acc:'headphones', accColor:0x2b2540,
+ { id:'salamah', name:'سلامة الهنداوي', role:'Video Editor', short:'Video Editor', color:0x55c96b, acc:'headphones', accColor:0x2b2540,
    near:[
-    'Hold on, {name}, render is at 97%... since yesterday.',
-    'This car needs colour grading. The pink is overexposed.',
-    'If you\'re driving past, please do it on the beat.',
-    'Want a 15-second Reel? Send me the raw footage. All four hours of it.',
-    'Premiere crashed for the third time. I\'m fine. I\'m fine.'],
+    'لحظة يا {name}، الريندر على 97%... من أمس.',
+    'هالسيارة تبي Color Grading. البينك محروق.',
+    'إذا بتمر من هنا، مر على الإيقاع لو سمحت.',
+    'تبي ريل 15 ثانية؟ أرسل لي الخام. الأربع ساعات كلها.',
+    'البريمير طاح للمرة الثالثة. أنا بخير. أنا بخير.'],
    bump:[
-    'CUT! Let\'s take that scene again.',
-    'I\'m putting that in slow motion with dramatic music.',
-    'Solid jump cut. Needs a transition though.',
-    'You just wrecked my whole timeline, {name}!'] },
+    'CUT! نعيد هالمشهد مرة ثانية.',
+    'بحط هاللقطة سلو موشن مع موسيقى درامية.',
+    'Jump Cut حلو. بس يبي له ترانزشن.',
+    'خربت التايم لاين كله يا {name}!'] },
 
- { id:'abdelsalam', name:'Mohamed Abdelsalam', role:'Content Creator', short:'Content Creator', color:0xffb43c, acc:'phone', accColor:0x2b2540,
+ { id:'abdelsalam', name:'محمد عبدالسلام', role:'Content Creator', short:'Content Creator', color:0xffb43c, acc:'phone', accColor:0x2b2540,
    near:[
-    'One sec... (filming) ... okay, carry on, {name}.',
-    'Don\'t forget to Like, Subscribe, Follow and... okay, just drive.',
-    'Trend idea: people driving pink cars. You\'re first.',
-    'Caption: "A day in the life of a guy with a car."',
-    'Does the algorithm like cars? Stay close, just in case.'],
+    'ثانية بس... (يصوّر) ... تمام، كمّل يا {name}.',
+    'لا تنسى لايك وسبسكرايب وفولو و... خلاص، سوق بس.',
+    'فكرة ترند: ناس سايقين سيارات بينك. أنت أولهم.',
+    'الكابشن: "يوم في حياة واحد عنده سيارة".',
+    'الخوارزمية تحب السيارات؟ خلك قريب احتياط.'],
    bump:[
-    'You hit me while I was LIVE! Everyone saw that.',
-    'That\'s the content of the year. Thanks, {name}.',
-    'POV: your coworker runs you over at work.',
-    'That just hit 10K views. Do it again?'] },
+    'صدمتني وأنا لايف! الكل شاف.',
+    'هذا كونتنت السنة. مشكور يا {name}.',
+    'POV: زميلك في الدوام يدعمك بالسيارة.',
+    'هالمقطع جاب 10K مشاهدة. تعيدها؟'] },
 ];
 
 // lines anyone says about the driver's job
 const ABOUT = {
- ceo:['You\'re driving yourself, {name}? Where\'s the driver?','Site inspection, sir? I swear I\'m working.','Is this car from the budget or from the vision?'],
- gm:['Your inbox will still be waiting when you get back, {name}.','The GM himself, out on the street? Is there an audit?'],
- mkt:['Does this car need a rebrand, {name}?','So this is what you call field research?'],
- essam:['Is it true designers pick car colours with the eyedropper, {name}?','Nice car, {name}. Who made the mockup?'],
- kiro:['Is it true designers pick car colours with the eyedropper, {name}?','Is this car vector or raster, {name}?'],
- shwaiky:['Is the fuel coming out of ad spend, {name}?','Daily budget or lifetime budget on this drive?'],
- salamah:['Is this car running at 24 or 60 fps, {name}?','Render finished and you went for a drive? I don\'t believe you.'],
- abdelsalam:['Are you filming or driving, {name}? Pick one.','Is this a new vlog, {name}?'],
+ ceo:['أنت اللي سايق بنفسك يا {name}؟ وين السواق؟','جولة تفتيشية طال عمرك؟ والله إني أشتغل.','هالسيارة من الميزانية ولا من الرؤية؟'],
+ gm:['الإنبوكس بينتظرك لين ترجع يا {name}.','الجنرال مانجر بنفسه في الشارع؟ فيه تفتيش؟'],
+ mkt:['هالسيارة تبي ريبراند يا {name}؟','هذا اللي تسميه Field Research؟'],
+ essam:['صدق الديزاينرز يختارون لون السيارة بالـ Eyedropper يا {name}؟','سيارة حلوة يا {name}. مين سوّى الموك أب؟'],
+ kiro:['صدق الديزاينرز يختارون لون السيارة بالـ Eyedropper يا {name}؟','هالسيارة Vector ولا Raster يا {name}؟'],
+ shwaiky:['البنزين هذا من الـ Ad Spend يا {name}؟','هالمشوار Daily Budget ولا Lifetime Budget؟'],
+ salamah:['هالسيارة على 24 ولا 60 فريم يا {name}؟','الريندر خلص وأنت طلعت تتمشى؟ ما أصدقك.'],
+ abdelsalam:['أنت تصوّر ولا تسوق يا {name}؟ اختر وحدة.','هذا فلوق جديد يا {name}؟'],
 };
-const HONK = ['What\'s with the horn? I\'m in a meeting!','Coming, coming!','Easy, {name}, the whole open space heard that.','Was that a horn or a notification?'];
+const HONK = ['وش هالبوري؟ أنا في ميتنج!','جاي، جاي!','على هونك يا {name}، الأوبن سبيس كله سمع.','هذا بوري ولا نوتيفكيشن؟'];
 
 // =====================================================================
 const $ = s => document.querySelector(s);
@@ -289,11 +290,11 @@ const hq = building(-22,-22,20,14,11,0x9ee6c9);
   const cv = document.createElement('canvas'); cv.width=512; cv.height=128;
   const x = cv.getContext('2d'); x.fillStyle='#fff'; x.beginPath(); x.roundRect(4,4,504,120,40); x.fill();
   x.fillStyle='#7c6cf0'; x.font='800 64px "Baloo Bhaijaan 2",sans-serif'; x.textAlign='center'; x.textBaseline='middle';
-  x.fillText('AL KHAYAL',256,70);
+  x.fillText('الخيال',256,70);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Mesh(new THREE.PlaneGeometry(10,2.5), new THREE.MeshBasicMaterial({map:tex,transparent:true}));
   s.position.set(0,13.6,7.6); hq.add(s);
-  document.fonts && document.fonts.ready.then(()=>{x.clearRect(0,0,512,128);x.fillStyle='#fff';x.beginPath();x.roundRect(4,4,504,120,40);x.fill();x.fillStyle='#7c6cf0';x.font='800 64px "Baloo Bhaijaan 2",sans-serif';x.fillText('AL KHAYAL',256,70);tex.needsUpdate=true;});
+  document.fonts && document.fonts.ready.then(()=>{x.clearRect(0,0,512,128);x.fillStyle='#fff';x.beginPath();x.roundRect(4,4,504,120,40);x.fill();x.fillStyle='#7c6cf0';x.font='800 64px "Baloo Bhaijaan 2",sans-serif';x.fillText('الخيال',256,70);tex.needsUpdate=true;});
 })();
 building(24,-24,12,12,8,0xffd1e8);
 building(22,26,16,10,6,0xffe7a3,0xff9ec7);
@@ -414,7 +415,7 @@ const SPOTS = [[7.8,-26],[-7.8,14],[22,7.8],[-30,-7.8],[52.8,-18],[-52.8,30],[12
 let npcs = [], me = null, met = new Set();
 const bubs = $('#bubs');
 
-function fill(t){ return t.replaceAll('{name}', me ? me.name.split(' ')[0] : 'boss'); }
+function fill(t){ return t.replaceAll('{name}', me ? me.name.split(' ')[0] : 'الذيب'); }
 
 function spawn(){
   npcs.forEach(n=>{scene.remove(n.g); n.bub.remove(); n.tag.remove();});
@@ -436,7 +437,7 @@ function say(n, text, dur=4.2){
   n.bub.classList.add('on'); n.talkT = dur;
   if(!met.has(n.p.id)){ met.add(n.p.id); updateMet(); }
 }
-function updateMet(){ $('#met').textContent = `Met ${met.size}/${npcs.length}`; if(met.size===npcs.length && npcs.length){ $('#met').textContent+=' 🎉'; } }
+function updateMet(){ $('#met').textContent = `قابلت ${met.size}/${npcs.length}`; if(met.size===npcs.length && npcs.length){ $('#met').textContent+=' 🎉'; } }
 function pickLine(n, kind){
   const pool = n.p[kind];
   if(kind==='near' && ABOUT[me.id] && Math.random()<0.3) return rnd(ABOUT[me.id]);
@@ -461,11 +462,29 @@ const keys = {};
 const map = {ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'horn'};
 addEventListener('keydown',e=>{ if(map[e.code]){keys[map[e.code]]=true; e.preventDefault();} if(e.code==='KeyR') resetCar(); });
 addEventListener('keyup',e=>{ if(map[e.code]) keys[map[e.code]]=false; });
-document.querySelectorAll('#touch button').forEach(b=>{
-  const k=b.dataset.k;
-  b.addEventListener('pointerdown',e=>{keys[k]=true;b.setPointerCapture(e.pointerId);e.preventDefault();});
-  ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));
+// joystick: touch anywhere and drag
+const joy = {on:false,id:null,x:0,y:0,cx:0,cy:0};
+const jEl = $('#joy'), jb = $('#jbase'), jk = $('#jknob'), JR = 55;
+jEl.addEventListener('pointerdown', e=>{
+  if(joy.on) return;
+  Object.assign(joy,{on:true,id:e.pointerId,cx:e.clientX,cy:e.clientY,x:0,y:0});
+  jb.style.left = e.clientX+'px'; jb.style.top = e.clientY+'px'; jb.classList.add('on');
+  jk.style.transform = 'translate(-50%,-50%)';
+  try{ jEl.setPointerCapture(e.pointerId); }catch(_){}
+  $('#jhint').style.opacity = 0; e.preventDefault();
 });
+jEl.addEventListener('pointermove', e=>{
+  if(!joy.on || e.pointerId!==joy.id) return;
+  let dx=e.clientX-joy.cx, dy=e.clientY-joy.cy; const d=Math.hypot(dx,dy);
+  if(d>JR){ dx*=JR/d; dy*=JR/d; }
+  joy.x = dx/JR; joy.y = -dy/JR;
+  jk.style.transform = `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;
+});
+const jEnd = e=>{ if(e.pointerId!==joy.id) return; Object.assign(joy,{on:false,id:null,x:0,y:0}); jb.classList.remove('on'); };
+['pointerup','pointercancel'].forEach(ev=>jEl.addEventListener(ev,jEnd));
+const hornBtn = $('#horn');
+hornBtn.addEventListener('pointerdown', e=>{ keys.horn=true; e.preventDefault(); e.stopPropagation(); });
+['pointerup','pointercancel','pointerleave'].forEach(ev=>hornBtn.addEventListener(ev,()=>keys.horn=false));
 
 // ---------- car state ----------
 const st = {x:0,z:6,h:Math.PI,speed:0,steer:0};
@@ -544,11 +563,15 @@ function tick(now){
   // --- drive ---
   if(started){
     const MAX=26, REV=-9;
-    if(keys.up) st.speed += 22*dt;
-    else if(keys.down) st.speed -= (st.speed>0?40:14)*dt;
+    // joystick: pushing sideways also rolls forward gently, so turning is easy
+    const jm = Math.hypot(joy.x, joy.y);
+    const jt = !joy.on || jm<0.15 ? 0 : (joy.y>-0.3 ? Math.max(joy.y, jm*0.6) : joy.y);
+    const thr = keys.up ? 1 : keys.down ? -1 : jt;
+    if(thr>0.05){ if(st.speed < MAX*Math.max(thr,0.45)) st.speed += 22*dt*Math.max(thr,0.5); }
+    else if(thr<-0.05) st.speed -= (st.speed>0?40:14)*dt*Math.max(-thr,0.5);
     else st.speed -= Math.sign(st.speed)*Math.min(Math.abs(st.speed), 9*dt);
     st.speed = Math.max(REV, Math.min(MAX, st.speed));
-    const target = (keys.left?1:0) - (keys.right?1:0);
+    const target = (keys.left||keys.right) ? (keys.left?1:0) - (keys.right?1:0) : (joy.on && Math.abs(joy.x)>0.12 ? -joy.x : 0);
     st.steer += (target - st.steer) * Math.min(1, dt*8);
     st.h += st.steer * 2.3 * dt * Math.max(-1,Math.min(1, st.speed/8));
     st.x += Math.sin(st.h)*st.speed*dt; st.z += Math.cos(st.h)*st.speed*dt;
