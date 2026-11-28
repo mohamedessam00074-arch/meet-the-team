@@ -1,2 +1,5 @@
-# flousy
-فلوسي — personal money tracker (EGP, USD, EUR, gold) with daily Egyptian gold prices
+# Meet the Team
+
+لعبة 3D تسوق فيها العربية وتقابل فريق الخيال.
+
+https://mohamedessam00074-arch.github.io/flousy/
